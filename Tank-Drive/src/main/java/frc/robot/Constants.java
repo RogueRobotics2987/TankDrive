@@ -15,5 +15,9 @@ public final class Constants {
 
     public static final double DEADBAND = 0.10;
     public static final double GAS_PEDAL_LIMIT = 0.50;
+
+  }
+  public static class notTannerConstants {
+    public static final int INTAKE_CAN_ID = 5;
   }
 }

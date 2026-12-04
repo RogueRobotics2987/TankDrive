@@ -6,6 +6,8 @@ package frc.robot;
 
 import frc.robot.Constants.DriveConstants;
 import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.notTannersSubsystem;
+import edu.wpi.first.wpilibj.Joystick;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 /**
@@ -19,6 +21,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
  */
 public class RobotContainer {
   private final DriveSubsystem drive = new DriveSubsystem();
+  private final notTannersSubsystem  m_notTannersSubsystem = new notTannersSubsystem();
   private final CommandXboxController controller = new CommandXboxController(DriveConstants.DRIVER_CONTROLLER_PORT);
 
   /**
@@ -42,8 +45,14 @@ public class RobotContainer {
 
         // Drive using arcade mode
         drive.arcadeDrive(forwardSpeed, turnSpeed);
+        
+        
 
       }).finallyDo(interrupted -> drive.stop())
     );
+       controller.leftBumper().whileTrue(m_notTannersSubsystem.getMotorInCommand());
+       controller.leftBumper().whileFalse(m_notTannersSubsystem.getMotorStop());
+       controller.rightBumper().whileTrue(m_notTannersSubsystem.getMotorOutCommand());
+       controller.rightBumper().whileFalse(m_notTannersSubsystem.getMotorStop());
   }
 }
