@@ -6,6 +6,7 @@ package frc.robot;
 
 import frc.robot.Constants.DriveConstants;
 import frc.robot.subsystems.DriveSubsystem;
+import frc.robot.subsystems.motorStuff;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 /**
@@ -19,6 +20,7 @@ import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
  */
 public class RobotContainer {
   private final DriveSubsystem drive = new DriveSubsystem();
+  private final motorStuff motorWork = new motorStuff();
   private final CommandXboxController controller = new CommandXboxController(DriveConstants.DRIVER_CONTROLLER_PORT);
 
   /**
@@ -45,5 +47,11 @@ public class RobotContainer {
 
       }).finallyDo(interrupted -> drive.stop())
     );
+    
+    motorWork.setDefaultCommand(motorWork.getStopCommand());
+    // button bindings
+    controller.leftTrigger().whileTrue(motorWork.getForwardCommand());
+    controller.rightTrigger().whileTrue(motorWork.getBackwardCommand());
+    
   }
 }

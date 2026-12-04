@@ -15,5 +15,13 @@ public final class Constants {
 
     public static final double DEADBAND = 0.10;
     public static final double GAS_PEDAL_LIMIT = 0.50;
+    
+     
+  }
+
+  public static class motorStuffClass {
+
+    public static final int motorStuffCanID = 1;
+
   }
 }
