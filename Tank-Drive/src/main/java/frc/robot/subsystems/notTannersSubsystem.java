@@ -55,11 +55,11 @@ public class notTannersSubsystem extends SubsystemBase {
   public void periodic() {
     // This method will be called once per scheduler run
     if (intake == true){
-      notTannersMotor.set(0.5);
+      notTannersMotor.set(0.15);
 
     }
     if (outake == true){
-      notTannersMotor.set(-0.5);
+      notTannersMotor.set(-0.15);
 
     }
 
