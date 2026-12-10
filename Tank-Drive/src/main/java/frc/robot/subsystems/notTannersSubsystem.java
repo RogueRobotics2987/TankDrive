@@ -63,5 +63,9 @@ public class notTannersSubsystem extends SubsystemBase {
 
     }
 
+    if (!intake && !outake){
+      notTannersMotor.set(0.0);
+    }
+
   }
 }
