@@ -4,8 +4,15 @@
 
 package frc.robot.subsystems;
 
+import com.revrobotics.PersistMode;
+import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
 import com.revrobotics.spark.SparkMax;
+import com.revrobotics.spark.config.SparkMaxConfig;
+import com.revrobotics.spark.config.SparkFlexConfig;
+import com.revrobotics.spark.config.SparkBaseConfig.IdleMode;
+import com.revrobotics.spark.SparkFlex;
+
 
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
@@ -14,13 +21,30 @@ import frc.robot.Constants;
 import com.revrobotics.spark.SparkLowLevel.MotorType;
 
 public class notTannersSubsystem extends SubsystemBase {
-  private final SparkMax notTannersMotor = new SparkMax(Constants.notTannerConstants.INTAKE_CAN_ID, MotorType.kBrushless);
+  private final SparkFlex notTannersMotor;
   
   public static boolean intake;
   public static boolean outake;
 
   /** Creates a new notTannersSubsystem. */
+
+  private SparkFlexConfig notTannerSparkConfig;
+   
+ 
   public notTannersSubsystem() {
+    notTannersMotor = new SparkFlex(Constants.notTannerConstants.INTAKE_CAN_ID, MotorType.kBrushless);
+    notTannerSparkConfig = new SparkFlexConfig();
+
+    notTannerSparkConfig.inverted(false);
+    notTannerSparkConfig.idleMode(IdleMode.kBrake);
+    notTannerSparkConfig.openLoopRampRate(0.25);
+
+    notTannersMotor.configure(
+    notTannerSparkConfig,
+    ResetMode.kResetSafeParameters,
+    PersistMode.kPersistParameters
+    );
+
     intake = false;
     outake = false;
   }
@@ -56,6 +80,7 @@ public class notTannersSubsystem extends SubsystemBase {
     // This method will be called once per scheduler run
     if (intake == true){
       notTannersMotor.set(0.15);
+      System.out.println("hello i am working & not tanner");
 
     }
     if (outake == true){
